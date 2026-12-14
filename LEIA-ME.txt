@@ -1,0 +1,15 @@
+Dashboard Hygge República · Vídeo V22 (versão de 14/12/2026)
+
+Conteúdo
+- index.html: o dashboard, com o filme V22 nas três superfícies (Entrada, Piso 1, Piso 2), reproduzido em simultâneo.
+- v/: versões web dos três vídeos V22 (H.264, sem som) e imagens de capa.
+- sf/: imagens dos três momentos, tiradas do próprio V22.
+- m/: figuras humanas da simulação 3D.
+- img/: logótipo Hygge Kaffe.
+
+Como abrir
+- Para abrir esta cópia local, a simulação 3D precisa de um servidor local:
+  nesta pasta, correr  python3 -m http.server  e abrir http://localhost:8000
+- Para publicar no Netlify, arrastar esta pasta inteira para o Netlify Drop.
+
+Masters de vídeo (qualidade final): 05_Final Deliverables/Video/Longos/Video_V22/
