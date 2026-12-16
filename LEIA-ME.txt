@@ -1,9 +1,9 @@
-Dashboard Hygge República · Vídeo V23 (versão de 14/12/2026)
+Dashboard Hygge República · Vídeo V24 (versão de 16/12/2026)
 
 Conteúdo
-- index.html: o dashboard, com o filme V23 nas três superfícies (Entrada, Piso 1, Piso 2), reproduzido em simultâneo.
-- v/: versões web dos três vídeos V23 (H.264, sem som) e imagens de capa.
-- sf/: imagens dos três momentos, tiradas do filme (iguais na V22 e na V23).
+- index.html: o dashboard, com o filme V24 nas três superfícies (Entrada, Piso 1, Piso 2), reproduzido em simultâneo.
+- v/: versões web dos três vídeos V24 (H.264, sem som) e imagens de capa.
+- sf/: imagens dos três momentos, tiradas do filme (iguais desde a V22).
 - m/: figuras humanas da simulação 3D.
 - img/: logótipo Hygge Kaffe.
 
@@ -12,4 +12,4 @@ Como abrir
   nesta pasta, correr  python3 -m http.server  e abrir http://localhost:8000
 - Para publicar no Netlify, arrastar esta pasta inteira para o Netlify Drop.
 
-Masters de vídeo (qualidade final): 05_Final Deliverables/Video/Longos/Video_V23/
+Masters de vídeo (qualidade final): 05_Final Deliverables/Video/Longos/Video_V24/ (por gravar na Drive)

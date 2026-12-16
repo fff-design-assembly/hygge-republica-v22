@@ -1,5 +1,5 @@
 <title>Hygge República Motion</title>
-<meta name="claude:search" content="Dashboard de apresentação de um filme em loop para três superfícies de uma loja de café: planificação à escala humana, detalhe de cada parede e simulação 3D do espaço. Versão de vídeo V23, a mesma sequência reproduzida em simultâneo nas três paredes.">
+<meta name="claude:search" content="Dashboard de apresentação de um filme em loop para três superfícies de uma loja de café: planificação à escala humana, detalhe de cada parede e simulação 3D do espaço. Versão de vídeo V24, a mesma sequência reproduzida em simultâneo nas três paredes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -205,7 +205,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <div class="logo" role="img" aria-label="Hygge Kaffe"></div>
   <header>
     <div>
-      <span class="lbl">Hygge República · Vídeo V23</span>
+      <span class="lbl">Hygge República · Vídeo V24</span>
       <h1>Matéria em sequência</h1>
     </div>
   </header>
@@ -226,13 +226,13 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <p>O botão abre em flor de baunilha e, lá dentro, o pólen é matcha.</p>
       </article>
       <article class="chap">
-        <div class="row"><span class="lbl">0:24 a 0:44</span></div>
+        <div class="row"><span class="lbl">0:24 a 0:46</span></div>
         <h3>O ritual</h3>
         <div class="ph"><img src="sf/v22_ritual.jpg" alt="Matcha batido na taça, com espuma verde" loading="lazy"></div>
         <p>Na taça, o pó encontra a água e torna-se bebida.</p>
       </article>
       <article class="chap">
-        <div class="row"><span class="lbl">0:44 a 1:34</span></div>
+        <div class="row"><span class="lbl">0:46 a 1:45</span></div>
         <h3>O gesto</h3>
         <div class="ph"><img src="sf/v22_gesto.jpg" alt="Fio de matcha a entrar no leite" loading="lazy"></div>
         <p>O matcha entra no leite e desenha-se nele, até o loop regressar ao botão.</p>
@@ -307,8 +307,8 @@ const WALLS={
   piso2:{name:"Piso 2",n:"Superfície 3",w:4.42,h:3.02,eq:"Projeção (hipótese)",fun:"Envolver. Permanência longa."}
 };
 const EXPS=[
-  {id:1,kind:"Versão",name:"V23",p:"v23",lead:"",
-   concept:"Um só filme de 94 segundos em loop, adaptado às três superfícies e reproduzido em simultâneo: da flor de baunilha à taça, da taça ao leite, com fecho na marca Hygge Kaffe."}
+  {id:1,kind:"Versão",name:"V24",p:"v24",lead:"",
+   concept:"Um só filme de 105 segundos em loop, adaptado às três superfícies e reproduzido em simultâneo: da flor de baunilha à taça, da taça ao leite, com fecho na marca Hygge Kaffe."}
 ];
 const SB={
   entrada:[{c:"0 s",t:"loop de 15 s",f:"sb5_e_1.jpg",d:"Dentro do leite, um fio de matcha entra pelo topo e começa a abrir-se."},{c:"4 s",t:"",f:"sb5_e_2.jpg",d:"A câmara mergulha na nuvem verde que se forma."},{c:"8 s",t:"",f:"sb5_e_3.jpg",d:"Entra na nuvem; os filamentos de matcha enchem o quadro."},{c:"13 s",t:"",f:"sb5_e_4.jpg",d:"Atravessa os filamentos, que se abrem para o leite. O loop recomeça sem recuar."}],
@@ -354,7 +354,7 @@ function drawP(p,t){
 function mkMedia(s,wk){
   if(!s){const d=document.createElement("div");d.className="pendbox";d.innerHTML='<span class="tag pend">Por produzir</span>';return d;}
   if(Array.isArray(s)) return mkAnim(s,wk);
-  const v=document.createElement("video");v.src="v/"+s+".mp4?v=23";v.poster="v/"+s+".jpg?v=23";v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=playing;v.setAttribute("playsinline","");v.preload="auto";
+  const v=document.createElement("video");v.src="v/"+s+".mp4?v=24";v.poster="v/"+s+".jpg?v=24";v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=playing;v.setAttribute("playsinline","");v.preload="auto";
   if(playing) v.play().catch(()=>{}); return v;
 }
 function fit(box,W,H,ratio){let w=W,h=W/ratio; if(h>H){h=H;w=H*ratio} return [Math.floor(w),Math.floor(h)];}
@@ -428,7 +428,7 @@ const seqStage=document.getElementById("seqstage"), seqFrame=document.getElement
 function sizeSeq(){if(!seqStage)return;const W=WALLS[SEQ[seqI]];const [w,h]=fit(null,seqStage.clientWidth-32,seqStage.clientHeight-64,W.w/W.h);seqFrame.style.width=w+"px";seqFrame.style.height=h+"px";}
 function renderSeq(){
   if(!seqFrame)return; const k=SEQ[seqI], W=WALLS[k], s=src(exp,k);
-  const v=document.createElement("video");v.src="v/"+s+".mp4?v=23";v.poster="v/"+s+".jpg?v=23";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+  const v=document.createElement("video");v.src="v/"+s+".mp4?v=24";v.poster="v/"+s+".jpg?v=24";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
   v.style.opacity="0";v.style.transition="opacity .8s ease";
   v.onended=()=>{v.style.opacity="0";setTimeout(()=>{seqI=(seqI+1)%SEQ.length;renderSeq();},800);};
   seqFrame.innerHTML="";seqFrame.appendChild(v);
