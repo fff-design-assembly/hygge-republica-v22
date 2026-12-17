@@ -42,7 +42,7 @@ header .sub{color:var(--muted);max-width:60ch;margin-top:12px}
 /* seletor de exploração */
 .expbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:12px;margin-top:-32px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.exps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .exp{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;min-width:0}
 .exp:hover{border-color:var(--muted)}
 .exp:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
@@ -200,13 +200,34 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 @media (max-width:820px){.refgrid{grid-template-columns:1fr}.refrow{grid-template-columns:1fr}}
 /* reset que o Claude aplicava automaticamente */
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* histórico */
+#hist .intro{max-width:760px;width:100%;align-self:flex-start;font-size:16px;margin:8px 0 28px}
+#hist .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:40px}
+#hist .stat{border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+#hist .stat b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1}
+#hist h3{font-family:var(--display);font-weight:400;font-size:26px;margin:40px 0 4px}
+#hist .note{color:var(--muted);max-width:72ch;margin:0 0 16px}
+#hist .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+#hist .item{display:flex;flex-direction:column;gap:6px}
+#hist .item video{width:100%;background:var(--surface);border-radius:3px;display:block}
+#hist .item.tall video{max-height:420px;object-fit:contain}
+#hist .item .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#hist .item b{font-weight:600}
+#hist .item p{margin:0;color:var(--muted);font-size:14px}
+#hist .item.bad{outline:1px solid var(--rose);outline-offset:6px;border-radius:2px}
+#hist .item.best{outline:1px solid var(--sage);outline-offset:6px;border-radius:2px}
+#hist .tag.bad{color:var(--rose);border-color:var(--rose)}
+#hist .tag.best{color:var(--sage);border-color:var(--sage)}
+#hist .mos{display:flex;flex-direction:column;gap:28px}
+#hist .mos video{width:100%;display:block;border-radius:3px;background:var(--surface)}
+@media (max-width:560px){#hist .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="wrap">
   <div class="logo" role="img" aria-label="Hygge Kaffe"></div>
   <header>
     <div>
-      <span class="lbl">Hygge República · Vídeo V24</span>
+      <span class="lbl">Hygge República · Vídeo</span>
       <h1>Matéria em sequência</h1>
     </div>
   </header>
@@ -272,6 +293,26 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 
 
+  <section aria-label="Histórico do trabalho" id="hist" hidden>
+    <div class="sechead"><h2>Histórico do trabalho</h2></div>
+    <p class="intro">Esta página reúne o percurso do projeto: 8 iterações, 11 versões longas, loops curtos e mais de 160 clips gerados e testados. A V25 é o melhor resultado conseguido com todos os ajustes pedidos. Como a última tentativa mostra, cada nova alteração sobre material gerado resolve um ponto mas cria outros, sobretudo nas passagens. Uma linha contínua sem nenhuma passagem visível obrigaria a gerar de novo todo o filme, o que representa uma nova fase de trabalho, fora do âmbito e das horas já excedidas neste projeto.</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span class="lbl">Iterações</span></div>
+      <div class="stat"><b>11</b><span class="lbl">Versões longas</span></div>
+      <div class="stat"><b>6</b><span class="lbl">Loops curtos</span></div>
+      <div class="stat"><b>167</b><span class="lbl">Clips gerados e testados</span></div>
+    </div>
+    <h3>Loops curtos</h3>
+    <p class="note">Iteração 8: um loop por superfície, em ritmo normal e em ritmo lento.</p>
+    <div class="grid" id="h-curtos"></div>
+    <h3>Versões longas</h3>
+    <p class="note">Um só filme para as três superfícies. Aqui mostra-se o Piso 2 de cada versão, por ordem cronológica.</p>
+    <div class="grid" id="h-longos"></div>
+    <h3>Clips gerados</h3>
+    <p class="note">Excertos de 4 segundos de cada clip gerado ou testado, agrupados por iteração. A estes juntam-se 3 gerações feitas esta semana para os pontos 0:20 e 0:33.</p>
+    <div class="mos" id="h-mos"></div>
+  </section>
+
   <section aria-label="A loja em 3D" id="loja">
     <div class="sechead">
       <h2>Simulação 3D</h2>
@@ -310,8 +351,10 @@ const WALLS={
 const EXPS=[
   {id:1,kind:"Versão",name:"V24",p:"v24",lead:"",
    concept:"Um só filme de 105 segundos em loop, adaptado às três superfícies e reproduzido em simultâneo: da flor de baunilha à taça, da taça ao leite, com fecho na marca Hygge Kaffe."},
-  {id:2,kind:"Versão",name:"V24 · loop contínuo",p:"v24l",lead:"",
-   concept:"O mesmo filme da V24, com 106 segundos, agora com uma passagem contínua do último para o primeiro plano: o regresso à flor faz-se sem salto de imagem, nitidez ou ritmo."}
+  {id:2,kind:"Versão",name:"V25",p:"v24l",lead:"",
+   concept:"V25: o melhor resultado conseguido com todos os ajustes pedidos. Um só filme de 106 segundos em loop, nas três superfícies, com passagem contínua do último para o primeiro plano: o regresso à flor faz-se sem salto de imagem, nitidez ou ritmo."},
+  {id:3,kind:"Percurso",name:"Histórico do trabalho",hist:true,lead:"",
+   concept:"Todas as versões e gerações feitas até hoje, por ordem: loops curtos, versões longas e clips gerados."}
 ];
 const SB={
   entrada:[{c:"0 s",t:"loop de 15 s",f:"sb5_e_1.jpg",d:"Dentro do leite, um fio de matcha entra pelo topo e começa a abrir-se."},{c:"4 s",t:"",f:"sb5_e_2.jpg",d:"A câmara mergulha na nuvem verde que se forma."},{c:"8 s",t:"",f:"sb5_e_3.jpg",d:"Entra na nuvem; os filamentos de matcha enchem o quadro."},{c:"13 s",t:"",f:"sb5_e_4.jpg",d:"Atravessa os filamentos, que se abrem para o leite. O loop recomeça sem recuar."}],
@@ -424,7 +467,33 @@ function sizeScale(){
 document.getElementById("playall").onclick=()=>{playing=!playing;document.querySelectorAll("video").forEach(v=>playing?v.play().catch(()=>{}):v.pause());document.getElementById("playall").textContent=playing?"Pausa":"Reproduzir";};
 document.getElementById("fs").onclick=()=>{const el=ff;const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>{});};
 
-function renderAll(){renderIntro();renderFocus();renderScale();renderSeq();}
+
+/* histórico */
+const HC=[["c_it8_entrada","Entrada","normal"],["c_it8_piso1","Piso 1","normal"],["c_it8_piso2","Piso 2","normal"],["c_it8s_entrada","Entrada","lento"],["c_it8s_piso1","Piso 1","lento"],["c_it8s_piso2","Piso 2","lento"]];
+const HL=[["l_v8","V8","21/11","Primeira versão longa em linha contínua, base da história."],["l_v14","V14","02/12","Versão de trabalho."],["l_v15","V15","07/12","Segue a planificação aprovada a 4/12, com o logo letra a letra."],["l_v18","V18","08/12","Versão de trabalho."],["l_v20","V20","08/12","Nova abertura, mais rápida a entrar na flor."],["l_v21","V21","11/12","Versão de trabalho."],["l_v22","V22","13/12","80 s, ajustes do feedback de 9/12."],["l_v23","V23","14/12","Passagens suavizadas e fecho com o logo Hygge Kaffe."],["l_v24","V24","16/12","Ajustes do feedback de 15/12 feitos em montagem."],["l_v24b","Tentativa com todos os pontos","17/12","Novas gerações para 0:20 e 0:33. Resolve esses pontos, mas cria um corte e um aparecimento brusco do pó, uma passagem visível na espuma e perde fluidez. Não funciona.","bad"],["l_v25","V25","17/12","O melhor resultado com todos os ajustes pedidos, com loop contínuo.","best"]];
+const HM=[[1,9,"novembro"],[2,17,"novembro"],[3,28,"novembro"],[4,12,"novembro"],[5,32,"dezembro"],[6,33,"dezembro"],[7,28,"dezembro"],[8,5,"dezembro"]];
+function hv(f,pre){const v=document.createElement("video");v.src="h/"+f+".mp4";if(pre!==false)v.poster="h/"+f+".jpg";v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";v.controls=true;return v;}
+let histBuilt=false;
+function buildHist(){
+  if(histBuilt)return; histBuilt=true;
+  const c=document.getElementById("h-curtos");
+  HC.forEach(([f,w,r])=>{const d=document.createElement("div");d.className="item"+(w==="Entrada"?" tall":"");d.appendChild(hv(f));d.insertAdjacentHTML("beforeend",'<div class="row"><b>'+w+'</b><span class="lbl">Ritmo '+r+'</span></div>');c.appendChild(d);});
+  const l=document.getElementById("h-longos");
+  HL.forEach(([f,n,dt,t,k])=>{const d=document.createElement("div");d.className="item"+(k?" "+k:"");d.appendChild(hv(f));
+    d.insertAdjacentHTML("beforeend",'<div class="row"><b>'+n+'</b>'+(k==="bad"?'<span class="tag bad">Não funciona</span>':k==="best"?'<span class="tag best">Proposta final</span>':'<span class="lbl">'+dt+'</span>')+'</div><p>'+(k?dt+' · ':'')+t+'</p>');l.appendChild(d);});
+  const m=document.getElementById("h-mos");
+  HM.forEach(([i,n,mes])=>{const d=document.createElement("div");d.className="item";d.insertAdjacentHTML("beforeend",'<div class="row"><b>Iteração '+i+'</b><span class="lbl">'+n+' clips · '+mes+'</span></div>');const v=hv("mos_iteracao"+i);v.preload="metadata";v.controls=false;v.autoplay=true;d.appendChild(v);m.appendChild(d);v.play().catch(()=>{});});
+}
+function renderAll(){
+  const H=!!EXPS[exp].hist;
+  document.getElementById("hist").hidden=!H; const fab=document.querySelector(".fab"); if(fab) fab.hidden=H;
+  ["paredes","loja"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=H;});
+  const det=document.querySelector('section[aria-label="Detalhe"]'); if(det) det.hidden=H;
+  renderIntro();
+  document.querySelectorAll("[data-only]").forEach(el=>el.hidden=H);
+  if(H){document.querySelectorAll("video").forEach(v=>{if(!v.closest("#hist"))v.pause();});buildHist();return;}
+  renderFocus();renderScale();renderSeq();
+}
 /* um só filme: as três paredes em sequência */
 const SEQ=["entrada","piso1","piso2"]; let seqI=0, seqOn=false;
 const seqStage=document.getElementById("seqstage"), seqFrame=document.getElementById("seqframe"), seqCap=document.getElementById("seqcap"), seqBtn=document.getElementById("seqplay");
