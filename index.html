@@ -245,19 +245,19 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <div class="row"><span class="lbl">0:00 a 0:24</span></div>
         <h3>A origem</h3>
         <div class="ph"><img src="sf/v22_origem.jpg" alt="Pó de matcha a cair dentro da flor de baunilha" loading="lazy"></div>
-        <p>O botão abre em flor de baunilha e, lá dentro, o pólen é matcha.</p>
+        
       </article>
       <article class="chap">
         <div class="row"><span class="lbl">0:24 a 0:46</span></div>
         <h3>O ritual</h3>
         <div class="ph"><img src="sf/v22_ritual.jpg" alt="Matcha batido na taça, com espuma verde" loading="lazy"></div>
-        <p>Na taça, o pó encontra a água e torna-se bebida.</p>
+        
       </article>
       <article class="chap">
         <div class="row"><span class="lbl">0:46 a 1:45</span></div>
         <h3>O gesto</h3>
         <div class="ph"><img src="sf/v22_gesto.jpg" alt="Fio de matcha a entrar no leite" loading="lazy"></div>
-        <p>O matcha entra no leite e desenha-se nele, até o loop regressar ao botão.</p>
+        
       </article>
     </div>
   </section>
@@ -294,8 +294,6 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 
   <section aria-label="Histórico do trabalho" id="hist" hidden>
-    <div class="sechead"><h2>Histórico do trabalho</h2></div>
-    <p class="intro">Esta página reúne o percurso do projeto: 8 iterações, 11 versões longas, loops curtos e mais de 160 clips gerados e testados. A V25 é o melhor resultado conseguido com todos os ajustes pedidos. Como a última tentativa mostra, cada nova alteração sobre material gerado resolve um ponto mas cria outros, sobretudo nas passagens. Uma linha contínua sem nenhuma passagem visível obrigaria a gerar de novo todo o filme, o que representa uma nova fase de trabalho, fora do âmbito e das horas já excedidas neste projeto.</p>
     <div class="stats">
       <div class="stat"><b>8</b><span class="lbl">Iterações</span></div>
       <div class="stat"><b>11</b><span class="lbl">Versões longas</span></div>
@@ -303,13 +301,10 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="stat"><b>167</b><span class="lbl">Clips gerados e testados</span></div>
     </div>
     <h3>Loops curtos</h3>
-    <p class="note">Iteração 8: um loop por superfície, em ritmo normal e em ritmo lento.</p>
     <div class="grid" id="h-curtos"></div>
     <h3>Versões longas</h3>
-    <p class="note">Um só filme para as três superfícies. Aqui mostra-se o Piso 2 de cada versão, por ordem cronológica.</p>
     <div class="grid" id="h-longos"></div>
     <h3>Clips gerados</h3>
-    <p class="note">Excertos de 4 segundos de cada clip gerado ou testado, agrupados por iteração. A estes juntam-se 3 gerações feitas esta semana para os pontos 0:20 e 0:33.</p>
     <div class="mos" id="h-mos"></div>
   </section>
 
@@ -350,11 +345,11 @@ const WALLS={
 };
 const EXPS=[
   {id:1,kind:"Proposta",name:"V24",p:"v24",lead:"",
-   concept:"Um só filme de 105 segundos em loop, adaptado às três superfícies e reproduzido em simultâneo: da flor de baunilha à taça, da taça ao leite, com fecho na marca Hygge Kaffe."},
+   concept:"Um só filme de 105 segundos em loop, nas três superfícies."},
   {id:2,kind:"Proposta",name:"V25",p:"v24l",lead:"",
-   concept:"V25: o melhor resultado conseguido com todos os ajustes pedidos. Um só filme de 106 segundos em loop, nas três superfícies, com passagem contínua do último para o primeiro plano: o regresso à flor faz-se sem salto de imagem, nitidez ou ritmo."},
+   concept:"A V24 com loop contínuo: o regresso à flor faz-se sem salto."},
   {id:3,kind:"Percurso",name:"Histórico do trabalho",hist:true,lead:"",
-   concept:"Todas as versões e gerações feitas até hoje, por ordem: loops curtos, versões longas e clips gerados."}
+   concept:"A V25 é o melhor resultado conseguido com todos os ajustes pedidos. Cada nova alteração sobre material gerado resolve um ponto, mas cria outros nas passagens. Uma linha contínua sem passagens visíveis obrigaria a gerar todo o filme de novo, fora do âmbito e das horas já excedidas."}
 ];
 const SB={
   entrada:[{c:"0 s",t:"loop de 15 s",f:"sb5_e_1.jpg",d:"Dentro do leite, um fio de matcha entra pelo topo e começa a abrir-se."},{c:"4 s",t:"",f:"sb5_e_2.jpg",d:"A câmara mergulha na nuvem verde que se forma."},{c:"8 s",t:"",f:"sb5_e_3.jpg",d:"Entra na nuvem; os filamentos de matcha enchem o quadro."},{c:"13 s",t:"",f:"sb5_e_4.jpg",d:"Atravessa os filamentos, que se abrem para o leite. O loop recomeça sem recuar."}],
@@ -470,7 +465,7 @@ document.getElementById("fs").onclick=()=>{const el=ff;const p=el.requestFullscr
 
 /* histórico */
 const HC=[["c_it8_entrada","Entrada","normal"],["c_it8_piso1","Piso 1","normal"],["c_it8_piso2","Piso 2","normal"],["c_it8s_entrada","Entrada","lento"],["c_it8s_piso1","Piso 1","lento"],["c_it8s_piso2","Piso 2","lento"]];
-const HL=[["l_v8","V8","21/11","Primeira versão longa em linha contínua, base da história."],["l_v14","V14","02/12","Versão de trabalho."],["l_v15","V15","07/12","Segue a planificação aprovada a 4/12, com o logo letra a letra."],["l_v18","V18","08/12","Versão de trabalho."],["l_v20","V20","08/12","Nova abertura, mais rápida a entrar na flor."],["l_v21","V21","11/12","Versão de trabalho."],["l_v22","V22","13/12","80 s, ajustes do feedback de 9/12."],["l_v23","V23","14/12","Passagens suavizadas e fecho com o logo Hygge Kaffe."],["l_v24","V24","16/12","Ajustes do feedback de 15/12 feitos em montagem."],["l_v24b","Tentativa com todos os pontos","17/12","Novas gerações para 0:20 e 0:33. Resolve esses pontos, mas cria um corte e um aparecimento brusco do pó, uma passagem visível na espuma e perde fluidez. Não funciona.","bad"],["l_v25","V25","17/12","O melhor resultado com todos os ajustes pedidos, com loop contínuo.","best"]];
+const HL=[["l_v8","V8","21/11",""],["l_v14","V14","02/12",""],["l_v15","V15","07/12",""],["l_v18","V18","08/12",""],["l_v20","V20","08/12",""],["l_v21","V21","11/12",""],["l_v22","V22","13/12",""],["l_v23","V23","14/12",""],["l_v24","V24","16/12",""],["l_v24b","Tentativa 0:20 e 0:33","17/12","Novas gerações para 0:20 e 0:33: resolvem esses pontos, mas criam cortes e passagens visíveis.","bad"],["l_v25","V25","17/12","","best"]];
 const HM=[[1,9,"novembro"],[2,17,"novembro"],[3,28,"novembro"],[4,12,"novembro"],[5,32,"dezembro"],[6,33,"dezembro"],[7,28,"dezembro"],[8,5,"dezembro"]];
 function hv(f,pre){const v=document.createElement("video");v.src="h/"+f+".mp4";if(pre!==false)v.poster="h/"+f+".jpg";v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";v.controls=true;v.setAttribute("controlslist","nodownload noplaybackrate noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=e=>e.preventDefault();return v;}
 let histBuilt=false;
@@ -480,7 +475,7 @@ function buildHist(){
   HC.forEach(([f,w,r])=>{const d=document.createElement("div");d.className="item"+(w==="Entrada"?" tall":"");d.appendChild(hv(f));d.insertAdjacentHTML("beforeend",'<div class="row"><b>'+w+'</b><span class="lbl">Ritmo '+r+'</span></div>');c.appendChild(d);});
   const l=document.getElementById("h-longos");
   HL.forEach(([f,n,dt,t,k])=>{const d=document.createElement("div");d.className="item"+(k?" "+k:"");d.appendChild(hv(f));
-    d.insertAdjacentHTML("beforeend",'<div class="row"><b>'+n+'</b>'+(k==="bad"?'<span class="tag bad">Não funciona</span>':k==="best"?'<span class="tag best">Proposta final</span>':'<span class="lbl">'+dt+'</span>')+'</div><p>'+(k?dt+' · ':'')+t+'</p>');l.appendChild(d);});
+    d.insertAdjacentHTML("beforeend",'<div class="row"><b>'+n+'</b>'+(k==="bad"?'<span class="tag bad">Não funciona</span>':k==="best"?'<span class="tag best">Proposta final</span>':'<span class="lbl">'+dt+'</span>')+'</div>'+(t?'<p>'+t+'</p>':''));l.appendChild(d);});
   const m=document.getElementById("h-mos");
   HM.forEach(([i,n,mes])=>{const d=document.createElement("div");d.className="item";d.insertAdjacentHTML("beforeend",'<div class="row"><b>Iteração '+i+'</b><span class="lbl">'+n+' clips · '+mes+'</span></div>');const v=hv("mos_iteracao"+i);v.preload="metadata";v.controls=false;v.autoplay=true;d.appendChild(v);m.appendChild(d);v.play().catch(()=>{});});
 }
