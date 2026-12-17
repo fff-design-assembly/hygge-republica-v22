@@ -201,7 +201,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 /* reset que o Claude aplicava automaticamente */
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* histórico */
-#hist .intro{max-width:760px;width:100%;align-self:flex-start;font-size:16px;margin:8px 0 28px}
+#hist .intro{max-width:68ch;width:100%;align-self:flex-start;font-size:17px;line-height:1.6;text-wrap:pretty;margin:8px 0 28px}
 #hist .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:40px}
 #hist .stat{border:1px solid var(--line);border-radius:4px;padding:14px 16px}
 #hist .stat b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1}
@@ -472,7 +472,7 @@ document.getElementById("fs").onclick=()=>{const el=ff;const p=el.requestFullscr
 const HC=[["c_it8_entrada","Entrada","normal"],["c_it8_piso1","Piso 1","normal"],["c_it8_piso2","Piso 2","normal"],["c_it8s_entrada","Entrada","lento"],["c_it8s_piso1","Piso 1","lento"],["c_it8s_piso2","Piso 2","lento"]];
 const HL=[["l_v8","V8","21/11","Primeira versão longa em linha contínua, base da história."],["l_v14","V14","02/12","Versão de trabalho."],["l_v15","V15","07/12","Segue a planificação aprovada a 4/12, com o logo letra a letra."],["l_v18","V18","08/12","Versão de trabalho."],["l_v20","V20","08/12","Nova abertura, mais rápida a entrar na flor."],["l_v21","V21","11/12","Versão de trabalho."],["l_v22","V22","13/12","80 s, ajustes do feedback de 9/12."],["l_v23","V23","14/12","Passagens suavizadas e fecho com o logo Hygge Kaffe."],["l_v24","V24","16/12","Ajustes do feedback de 15/12 feitos em montagem."],["l_v24b","Tentativa com todos os pontos","17/12","Novas gerações para 0:20 e 0:33. Resolve esses pontos, mas cria um corte e um aparecimento brusco do pó, uma passagem visível na espuma e perde fluidez. Não funciona.","bad"],["l_v25","V25","17/12","O melhor resultado com todos os ajustes pedidos, com loop contínuo.","best"]];
 const HM=[[1,9,"novembro"],[2,17,"novembro"],[3,28,"novembro"],[4,12,"novembro"],[5,32,"dezembro"],[6,33,"dezembro"],[7,28,"dezembro"],[8,5,"dezembro"]];
-function hv(f,pre){const v=document.createElement("video");v.src="h/"+f+".mp4";if(pre!==false)v.poster="h/"+f+".jpg";v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";v.controls=true;return v;}
+function hv(f,pre){const v=document.createElement("video");v.src="h/"+f+".mp4";if(pre!==false)v.poster="h/"+f+".jpg";v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";v.controls=true;v.setAttribute("controlslist","nodownload noplaybackrate noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=e=>e.preventDefault();return v;}
 let histBuilt=false;
 function buildHist(){
   if(histBuilt)return; histBuilt=true;
@@ -484,6 +484,7 @@ function buildHist(){
   const m=document.getElementById("h-mos");
   HM.forEach(([i,n,mes])=>{const d=document.createElement("div");d.className="item";d.insertAdjacentHTML("beforeend",'<div class="row"><b>Iteração '+i+'</b><span class="lbl">'+n+' clips · '+mes+'</span></div>');const v=hv("mos_iteracao"+i);v.preload="metadata";v.controls=false;v.autoplay=true;d.appendChild(v);m.appendChild(d);v.play().catch(()=>{});});
 }
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("video"))e.preventDefault();});
 function renderAll(){
   const H=!!EXPS[exp].hist;
   document.getElementById("hist").hidden=!H; const fab=document.querySelector(".fab"); if(fab) fab.hidden=H;
